@@ -194,5 +194,6 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(pintar,150)
 armar();F.A=REC.reduce((a,x)=>x.a>a?x.a:a,'');pintar();
 $('estado').textContent='Datos hasta el '+fecha([...DIAS.keys()].sort().pop());
 }
-fetch('datos.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{document.getElementById('msj').hidden=true;document.getElementById('app').hidden=false;iniciar(d);},()=>{document.getElementById('msj').textContent='No se pudieron cargar los datos. Intenta de nuevo en unos minutos.';});
+/* lee los datos directo del repositorio, sin esperar a que GitHub republique la página */const bajar=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();});
+bajar('https://raw.githubusercontent.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1]+'/main/datos.json').catch(()=>bajar('datos.json')).then(d=>{document.getElementById('msj').hidden=true;document.getElementById('app').hidden=false;iniciar(d);},()=>{document.getElementById('msj').textContent='No se pudieron cargar los datos. Intenta de nuevo en unos minutos.';});
 </script></body></html>
